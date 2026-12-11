@@ -1,5 +1,5 @@
 // Cloudflare Workers (static assets only — no Worker script, no build step).
-// Deployed by Workers Builds on every push to main. GitHub Pages ignores this file.
+// Deployed by Workers Builds on every push to main.
 {
   "name": "rec23-03",
   "compatibility_date": "2026-12-01",

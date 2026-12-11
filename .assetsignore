@@ -1,7 +1,6 @@
 # Files in the repo root that must not be served by Cloudflare (gitignore syntax).
 .git
 .gitignore
-.nojekyll
 .assetsignore
 .claude
 .DS_Store

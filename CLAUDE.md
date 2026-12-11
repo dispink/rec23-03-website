@@ -87,8 +87,7 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
 - **GitHub Pages mirror switched off 2026-12-11** (was https://dispink.github.io/rec23-03-website/,
   live 2026-08-07 → 2026-12-11, blocked on the Kochi campus network). Old github.io links
   now 404 — a redirect branch was considered and rejected as not worth the extra branch.
-  Every page still carries `<link rel="canonical">` to its `rec23-03.org` URL. `.nojekyll`
-  is a leftover from Pages; harmless (it's in `.assetsignore`).
+  Every page still carries `<link rel="canonical">` to its `rec23-03.org` URL.
 - All seven pages implemented and verified in Chrome (EN + JP, desktop + 390 px)
   2026-08-07. Home hero/highlights verified 2026-08-06.
 - The Seki content edits (remove Tagaya; Tojima → former; Aoyagi → current; newest
