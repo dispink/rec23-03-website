@@ -1,2 +1,5 @@
 .DS_Store
 .claude/
+
+# Private planning notes (not published)
+docs/custom-domain.md

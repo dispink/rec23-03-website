@@ -79,11 +79,8 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
 ## Status
 
 - **Live** at https://dispink.github.io/rec23-03-website/ since 2026-08-07 (GitHub
-  Pages, legacy build from `main` root, repo public, HTTPS enforced). Pending: a
-  custom domain to get past university filters that block `*.github.io` (Kochi U.
-  does) — preferred route is asking J-DESC for `rec23-03.j-desc.org` → CNAME to
-  `dispink.github.io`; once granted, set the domain in Pages settings and add the
-  `CNAME` file.
+  Pages, legacy build from `main` root, repo public, HTTPS enforced). Pending:
+  making it reachable from Kochi U. — see **Custom domain** below.
 - All seven pages implemented and verified in Chrome (EN + JP, desktop + 390 px)
   2026-08-07. Home hero/highlights verified 2026-08-06.
 - The Seki content edits (remove Tagaya; Tojima → former; Aoyagi → current; newest
@@ -117,6 +114,11 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
   Keep exports out of the Drive `website/` folder and away from the
   `Website content_*.xlsx` name — that pattern is Seki's snapshots, and
   `check_content.py` auto-picks the newest one.
+
+## Custom domain (decided 2026-12-11)
+
+Decision, campus test evidence, what to buy and the setup plan: see
+[`docs/custom-domain.md`](docs/custom-domain.md) — **gitignored, local only** 
 
 ## Conventions (follow these when implementing pages)
 
