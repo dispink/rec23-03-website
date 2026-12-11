@@ -24,10 +24,11 @@ All pages are implemented (compiled from the Design project prototypes):
   plus former members. Content reflects the June 2026 sheet (Tojima → former,
   Aoyagi → current, Tagaya removed).
 - `activities.html` — major activities, recurring meetings, outreach cards.
-- `publications.html` — peer-reviewed placeholder box, news & coverage, funded grants.
+- `publications.html` — peer-reviewed placeholder box, news & coverage.
 - `presentations.html` — all 57 contributions grouped by event, newest first.
 - `gallery.html` — photo grid with a click-to-zoom lightbox (vanilla JS).
-- `others.html` — related websites, grants, outreach, related news.
+- `others.html` — related websites, research grants (the only grants list), outreach.
+  News lives on `publications.html` only.
 
 ## How it works
 
