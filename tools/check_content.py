@@ -160,22 +160,30 @@ def check_presentations(sheets, problems):
             problems.append(f'presentations.html: missing row {n} — "{probe}…"')
 
 
-def check_grants(sheets, problems):
+# Others-tab blocks checked against others.html: header in column A -> label.
+# Each block runs until the next header in column A ('Research Grants',
+# 'Awards', 'Related …'). Column C holds the distinctive title in both
+# (grant title; the award's English name).
+OTHERS_BLOCKS = {'Research Grants': 'grant', 'Awards': 'award'}
+
+
+def check_others(sheets, problems):
     rows = sheet_named(sheets, 'Others')
     text = ' '.join(page_text('others.html').split())
-    inside = False
+    label = None
     for n in sorted(rows):
         first = cell(rows[n], 0)
-        if first.startswith('Research Grants'):
-            inside = True
+        if first in OTHERS_BLOCKS:
+            label = OTHERS_BLOCKS[first]
             continue
-        if inside and first.startswith('Related '):
-            break
-        if not inside or first in ('', 'Date'):
+        if first.startswith('Related '):
+            label = None
+            continue
+        if label is None or first in ('', 'Date'):
             continue
         title = ' '.join(cell(rows[n], 2).split())[:60]
         if title and title not in text:
-            problems.append(f'others.html: missing grant row {n} — "{title}…"')
+            problems.append(f'others.html: missing {label} row {n} — "{title}…"')
 
 
 def main():
@@ -195,7 +203,7 @@ def main():
     problems = []
     check_members(sheets, problems)
     check_presentations(sheets, problems)
-    check_grants(sheets, problems)
+    check_others(sheets, problems)
 
     if not problems:
         print('No drift: every sheet entry reaches its page.')

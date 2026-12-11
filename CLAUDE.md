@@ -82,8 +82,10 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
 - **Live** at **https://rec23-03.org** since 2026-12-11 — Cloudflare Workers (static
   assets, `wrangler.jsonc` + `.assetsignore`), Worker `rec23-03` in **Seki's** Cloudflare
   account (An-Sheng is a member), Workers Builds deploys every push to `main`. Fallback
-  address `https://rec23-03.seki-6e9.workers.dev`. Reachable from Kochi U. campus
-  (verified 2026-12-11) — see **Custom domain** below.
+  address `https://rec23-03.seki-6e9.workers.dev`. **On Kochi U. campus only the
+  workers.dev address works**: `rec23-03.org` passed at 08:13 UTC on 2026-12-11, but by
+  09:02 the campus firewall was blocking it (URL category "unknown"). It needs Kochi IT
+  to allow it — see **Custom domain** below.
 - **GitHub Pages mirror switched off 2026-12-11** (was https://dispink.github.io/rec23-03-website/,
   live 2026-08-07 → 2026-12-11, blocked on the Kochi campus network). Old github.io links
   now 404 — a redirect branch was considered and rejected as not worth the extra branch.
@@ -112,10 +114,27 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
   list lacked the separator before 多田隆治. The gsheet is therefore **ahead of her
   20260917 file** by those two fixes plus Watanabe, Nomura, Mori and the 26K21423
   grant — her next export must start from the gsheet. Watanabe is a 卒論生, so expect
-  a move to former members around 2027-03 (27 → 26, former kicker 5 → 6).
-- Home news line says the 2026-03 workshop had **25** contributions (derived from the
-  content data at build time; the design's original copy said 24). No news line was
-  added for the JpGU-AGU 2026 or the September 2026 meetings.
+  a move to former members around 2027-03.
+- **2026-12-11** — from `Website content_20261211.xlsx` (merged into the gsheet with the
+  Google Sheets connector, which *can* write — no Chrome typing needed): **Aoyagi
+  Chiaki** → former (active 27 → 26, former kicker 5 → 6, institutions still 15);
+  5 talks added (Organic Geochemists 43rd ×1, Paleosciences Society 12th ×4) —
+  contributions 57 → 62; Kochi Core School 2026 (11-16→24) and a 2026-12-04
+  stratigraphy meeting added to `activities.html` (Seki put the school in the meetings
+  block, so it is there too); new **Awards** block in the Others tab (Hoshi Kotaro,
+  JGS 133rd student presentation award) → new Awards section on `others.html`, shown
+  as "Sep 2026" because the sheet's date (2026-09-01) precedes the 9/13–15 meeting.
+  `check_content.py` now checks Awards rows too. Her file again lacked Watanabe,
+  Nomura, Mori, the 26K21423 grant and the 133rd/separator fixes — all kept. Per An-Sheng,
+  row 60 "Kwansei University" → "Kwansei Gakuin University", and author separators
+  were unified sheet + page: EN `, `, JP `、` (rows 25, 26, 32, 36, 37, 39, 44, 45, 53,
+  54, 58, 63; JP cells that hold English text keep commas; `, and` left as is). Watanabe (卒論生) still expected to move to former ~2027-03
+  (26 → 25, kicker 6 → 7).
+- **Home news keeps only the 5 latest items** (An-Sheng, 2026-12-11), dated by the
+  event's start date. As of 2026-12-11: Paleosciences 12th, Kochi Core School 2026,
+  Organic Geochemists 43rd, GSJ geochemistry 73rd, and Hoshi's JGS 133rd award (dated
+  2026-09-13, the meeting start, not the sheet's doubtful 09-01). Adding one means
+  dropping the oldest.
 - The gsheet is **link-readable without auth**, so a fresh export needs no browser:
   `curl -sSL -o <file>.xlsx "https://docs.google.com/spreadsheets/d/<id>/export?format=xlsx"`.
   Keep exports out of the Drive `website/` folder and away from the
