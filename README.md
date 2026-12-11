@@ -7,9 +7,9 @@ during the Miocene** (J-DESC ReCoRD program, PI Arisa Seki).
 `main` on every push; config in `wrangler.jsonc`, files kept off the site listed in
 `.assetsignore`). Fallback: https://rec23-03.seki-6e9.workers.dev.
 
-**Mirror:** https://dispink.github.io/rec23-03-website/ (GitHub Pages, also from `main`;
-`.nojekyll` keeps it plain static). Blocked on the Kochi U. campus network; each page's
-canonical link points search engines to `rec23-03.org`.
+The former GitHub Pages mirror (https://dispink.github.io/rec23-03-website/) was
+switched off on 2026-12-11; its old links now 404. Each page's canonical link points
+search engines to `rec23-03.org`.
 
 Implemented from the Claude Design project **"ReC23-03 website"**
 (claude.ai/design/p/01988d24-923f-4c8b-8bd8-7baa15376bc8), which remains the design

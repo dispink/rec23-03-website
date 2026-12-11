@@ -64,7 +64,7 @@ in the wrong section, or an EN string pasted into a JP span. Verify rendered pag
 Chrome, both languages, desktop + 390 px.
 
 Note `main` is the deploy branch — pushing publishes to the live public site
-(rec23-03.org and the github.io mirror at once).
+(rec23-03.org).
 
 ### Design project
 
@@ -84,10 +84,11 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
   account (An-Sheng is a member), Workers Builds deploys every push to `main`. Fallback
   address `https://rec23-03.seki-6e9.workers.dev`. Reachable from Kochi U. campus
   (verified 2026-12-11) — see **Custom domain** below.
-- **Mirror** at https://dispink.github.io/rec23-03-website/ (GitHub Pages, legacy build
-  from `main` root, live since 2026-08-07; **blocked on the Kochi campus network**). Every
-  page carries `<link rel="canonical">` to its `rec23-03.org` URL. Plan: turn it into a
-  redirect once Seki has switched her links to the new address.
+- **GitHub Pages mirror switched off 2026-12-11** (was https://dispink.github.io/rec23-03-website/,
+  live 2026-08-07 → 2026-12-11, blocked on the Kochi campus network). Old github.io links
+  now 404 — a redirect branch was considered and rejected as not worth the extra branch.
+  Every page still carries `<link rel="canonical">` to its `rec23-03.org` URL. `.nojekyll`
+  is a leftover from Pages; harmless (it's in `.assetsignore`).
 - All seven pages implemented and verified in Chrome (EN + JP, desktop + 390 px)
   2026-08-07. Home hero/highlights verified 2026-08-06.
 - The Seki content edits (remove Tagaya; Tojima → former; Aoyagi → current; newest
