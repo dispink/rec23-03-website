@@ -63,7 +63,8 @@ buries real findings in noise), so it will not catch a mistyped affiliation, a p
 in the wrong section, or an EN string pasted into a JP span. Verify rendered pages in
 Chrome, both languages, desktop + 390 px.
 
-Note `main` is the deploy branch — pushing publishes to the live public site.
+Note `main` is the deploy branch — pushing publishes to the live public site
+(rec23-03.org and the github.io mirror at once).
 
 ### Design project
 
@@ -78,9 +79,15 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
 
 ## Status
 
-- **Live** at https://dispink.github.io/rec23-03-website/ since 2026-08-07 (GitHub
-  Pages, legacy build from `main` root, repo public, HTTPS enforced). Pending:
-  making it reachable from Kochi U. — see **Custom domain** below.
+- **Live** at **https://rec23-03.org** since 2026-12-11 — Cloudflare Workers (static
+  assets, `wrangler.jsonc` + `.assetsignore`), Worker `rec23-03` in **Seki's** Cloudflare
+  account (An-Sheng is a member), Workers Builds deploys every push to `main`. Fallback
+  address `https://rec23-03.seki-6e9.workers.dev`. Reachable from Kochi U. campus
+  (verified 2026-12-11) — see **Custom domain** below.
+- **Mirror** at https://dispink.github.io/rec23-03-website/ (GitHub Pages, legacy build
+  from `main` root, live since 2026-08-07; **blocked on the Kochi campus network**). Every
+  page carries `<link rel="canonical">` to its `rec23-03.org` URL. Plan: turn it into a
+  redirect once Seki has switched her links to the new address.
 - All seven pages implemented and verified in Chrome (EN + JP, desktop + 390 px)
   2026-08-07. Home hero/highlights verified 2026-08-06.
 - The Seki content edits (remove Tagaya; Tojima → former; Aoyagi → current; newest
@@ -117,8 +124,18 @@ ever do need to push a refresh. If auth fails, ask An-Sheng to run `/design-logi
 
 ## Custom domain (decided 2026-12-11)
 
-Decision, campus test evidence, what to buy and the setup plan: see
-[`docs/custom-domain.md`](docs/custom-domain.md) — **gitignored, local only** 
+Decision, campus test evidence, what to buy, the setup log and DNS/redirect settings:
+see [`docs/custom-domain.md`](docs/custom-domain.md) — **gitignored, local only**.
+
+- `rec23-03.org` registered at Cloudflare Registrar 2026-12-11 in Seki's account, 1 year,
+  auto-renew on (expires 2027-12-11 unless renewed — her card).
+- `www.rec23-03.org` 301-redirects to the bare domain (Redirect Rule + proxied
+  `www` AAAA `100::`); http → https via Always Use HTTPS.
+- Cloudflare serves clean URLs: `/members.html` 307s to `/members`. Canonical tags use the
+  clean form; keep it that way when adding a page (`index.html` → `https://rec23-03.org/`).
+- Don't set `html_handling: "none"` in `wrangler.jsonc` — it makes `/` 404.
+- When adding a repo-internal file to the root, add it to `.assetsignore` or it becomes
+  public on rec23-03.org.
 
 ## Conventions (follow these when implementing pages)
 

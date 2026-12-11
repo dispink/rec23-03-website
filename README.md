@@ -3,8 +3,13 @@
 Static website for **ReC23-03 — The Japan Sea paleoceanography and paleoclimatology
 during the Miocene** (J-DESC ReCoRD program, PI Arisa Seki).
 
-**Live site:** https://dispink.github.io/rec23-03-website/ (GitHub Pages, deployed
-from `main`; `.nojekyll` keeps it plain static).
+**Live site:** https://rec23-03.org (Cloudflare Workers static assets, deployed from
+`main` on every push; config in `wrangler.jsonc`, files kept off the site listed in
+`.assetsignore`). Fallback: https://rec23-03.seki-6e9.workers.dev.
+
+**Mirror:** https://dispink.github.io/rec23-03-website/ (GitHub Pages, also from `main`;
+`.nojekyll` keeps it plain static). Blocked on the Kochi U. campus network; each page's
+canonical link points search engines to `rec23-03.org`.
 
 Implemented from the Claude Design project **"ReC23-03 website"**
 (claude.ai/design/p/01988d24-923f-4c8b-8bd8-7baa15376bc8), which remains the design
